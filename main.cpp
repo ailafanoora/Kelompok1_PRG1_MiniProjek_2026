@@ -1,42 +1,195 @@
 #include <iostream>
 #include <string>
+#include <iomanip>
 using namespace std;
 
 struct Makanan {
 	string nama;
-	int harga;
 	string jenis; // jenis ada 3: makananBerat, snack, minuman
+	int harga;
 };
 
 struct Toyagama {
 	string lokasiAir;
 };
 
-void inputBudget (int budget) {
+void inputBudget (int &budget) {
 	cout << "Masukkan budget anda: ";
 	cin >> budget;
 	while (budget <= 0) { // Pakai while bukan if, biar nanti bisa ngulang sampai inputnya bener
-		cout << "Budget tidak boleh 0 atau negatif, harap coba lagi";
+		cout << "Budget tidak boleh 0 atau negatif, harap coba lagi"<< endl;
 		cout << "Masukkan budget anda: ";
 		cin >> budget;
 	}
 }
 
-void cariMakananBioGeo (Makanan bioGeo[], int budget, string jenisMakan) { 	// Nanti buat fungsi buat cari sekalian output semua makanan yang kurang dari atau sama dengan budget (dan sesuai lokasi serta jenis), sort dari harga terendah ke harga tertinggi
-		for (int i = 0; i < 100; i++) {
-			if (bioGeo[i].harga <= budget) {
-				if (jenisMakan == "makanan berat") {
-					 // Fungsi belum jadi, bisa dilanjut
-			}
-		}
-	}
+void cariMakananBioGeo (Makanan bioGeo[],int jumlahData, int budget, string jenisMakan) { 	// Nanti buat fungsi buat cari sekalian output semua makanan yang kurang dari atau sama dengan budget (dan sesuai lokasi serta jenis), sort dari harga terendah ke harga tertinggi
+	Makanan hasil[100];
+    int jumlahHasil = 0;
+
+    // sequential search 
+    for (int i = 0; i < jumlahData; i++) {
+        bool cocokJenis = (jenisMakan == "semua") || (bioGeo[i].jenis == jenisMakan);
+        if (cocokJenis && bioGeo[i].harga <= budget) {
+            hasil[jumlahHasil] = bioGeo[i];
+            jumlahHasil++;
+        }
+    }
+
+    // Bubble sort descending (tertinggi ke terendah)
+    for (int i = 0; i < jumlahHasil - 1; i++) {
+        for (int j = 0; j < jumlahHasil - i - 1; j++) {
+            if (hasil[j].harga < hasil[j + 1].harga) {
+                Makanan temp = hasil[j];
+                hasil[j] = hasil[j + 1];
+                hasil[j + 1] = temp;
+            }
+        }
+    }
+
+    // output
+    cout << "\n=== Daftar Menu di Kantin Biogeo (Budget maks: Rp" << budget << ") ===" << endl;
+    cout << left
+         << setw(35) << "Nama Makanan"
+         << setw(18) << "Jenis"
+         << setw(12) << "Harga" << endl;
+
+    bool ketemu = false;
+    for (int i = 0; i < jumlahHasil; i++) {
+        cout << left
+             << setw(35) << hasil[i].nama
+             << setw(18) << hasil[i].jenis
+             << setw(12) << hasil[i].harga << endl;
+        ketemu = true;
+    }
+    if (!ketemu) {
+        cout << "Tidak ada menu yang sesuai" << endl;
+    }
+}
+
+void cariMakananSainsMart(Makanan sainsMart[], int jumlahData, int budget, string jenisMakan) {
+    Makanan hasil[100];
+    int jumlahHasil = 0;
+
+    // sequential search
+    for (int i = 0; i < jumlahData; i++) {
+        bool cocokJenis = (jenisMakan == "semua") || (sainsMart[i].jenis == jenisMakan);
+        if (cocokJenis && sainsMart[i].harga <= budget) {
+            hasil[jumlahHasil] = sainsMart[i];
+            jumlahHasil++;
+        }
+    }
+
+    // bubble sort descending (tertinggi ke terendah)
+    for (int i = 0; i < jumlahHasil - 1; i++) {
+        for (int j = 0; j < jumlahHasil - i - 1; j++) {
+            if (hasil[j].harga < hasil[j + 1].harga) {
+                Makanan temp = hasil[j];
+                hasil[j] = hasil[j + 1];
+                hasil[j + 1] = temp;
+            }
+        }
+    }
+
+    // output
+    cout << "\n=== Daftar Menu di Sains Mart (Budget maks: Rp" << budget << ") ===" << endl;
+    cout << left
+         << setw(35) << "Nama Makanan"
+         << setw(18) << "Jenis"
+         << setw(12) << "Harga" << endl;
+
+    bool ketemu = false;
+    for (int i = 0; i < jumlahHasil; i++) {
+        cout << left
+             << setw(35) << hasil[i].nama
+             << setw(18) << hasil[i].jenis
+             << setw(12) << hasil[i].harga << endl;
+        ketemu = true;
+    }
+
+    if (!ketemu) {
+        cout << "Tidak ada menu yang sesuai " << endl;
+    }
 }
 
 
+
 int main () {
-	Makanan bioGeo[100];
-	Makanan sainsMart[100];
 	Toyagama toyaMipa[5];
+	Makanan bioGeo[] = {
+    	// SOTO
+    	{"Soto Ayam", "makanan berat", 10000},
+    	{"Soto Sapi", "makanan berat", 14000},
+    	{"Soto Ayam Pisah", "makanan berat", 12000},
+    	{"Soto Sapi Pisah", "makanan berat", 16000},
+    	{"Opor Ayam", "makanan berat", 15000},
+
+        // LOTEK / GADO-GADO
+        {"Lotek / Kupat Tahu", "makanan berat", 13000},
+        {"Gado-Gado", "makanan berat", 13000},
+        {"Tahu Telur", "makanan berat", 12000},
+        {"Telur", "snack", 4000},
+        {"Ketoprak Tanpa Telur", "makanan berat", 13000},
+        {"Ketoprak Telur", "makanan berat", 12000},
+        {"Ketupat", "snack", 2000},
+
+        // BAKSO NAK MANTU
+        {"Bakso Komplit", "makanan berat", 10000},
+        {"Bakso Kawi", "makanan berat", 10000},
+        {"Bakso Komplit Ketupat", "makanan berat", 12000},
+        {"Bakso Spesial", "makanan berat", 16000},
+        {"Bakso Jumbo", "makanan berat", 16000},
+        {"Ketupat / Bakso Goreng", "snack", 2000},
+        {"Tetelan", "snack", 5000},
+
+        // WARMINDO MAMI BESTIE
+        {"Ayam Geprek", "makanan berat", 13000},
+        {"Ayam Goreng", "makanan berat", 15000},
+        {"Ayam Bakar", "makanan berat", 16000},
+        {"Omelet Mie", "makanan berat", 13000},
+        {"Magelangan", "makanan berat", 12000},
+        {"Nasi Goreng", "makanan berat", 12000},
+        {"Nasi Lele", "makanan berat", 14000},
+        {"Nasi Katsu", "makanan berat", 15000},
+
+        // BAKMI AYAM
+        {"Bakmi Ayam Panggang", "makanan berat", 16000},
+        {"Bakmi Ayam (Madu/Jamur/Chilli Oil)", "makanan berat", 16000},
+        {"Pangsit Chilli Oil/Kuah", "snack", 15000},
+        {"Toping Pangsit/Bakso", "snack", 4000},
+        {"Toping Kulit Crispy", "snack", 3000},
+        {"Ramen", "makanan berat", 20000},
+        {"Chicken Curry Katsu", "makanan berat", 20000},
+
+        // ANEKA MINUMAN 47
+        {"Jus Buah", "minuman", 12000},
+        {"Aneka Kopi", "minuman", 7000},
+        {"Nutrisari", "minuman", 6000},
+        {"Pop Ice", "minuman", 6000},
+        {"Teh", "minuman", 7000},
+        {"Susu", "minuman", 7000},
+        {"Sup Buah", "minuman", 10000},
+
+        // SIOMAY
+        {"Siomay A/B", "snack", 10000},
+        {"Siomay C", "snack", 15000},
+        {"Siomay D", "snack", 12000},
+        {"Siomay E", "snack", 15000},
+        {"Gohyong / Batagor", "snack", 10000},
+        {"Sop Matahari / Manten", "snack", 15000},
+        {"Bakmoi", "makanan berat", 15000},
+        {"Tahu Isi", "snack", 2000}
+    };
+    int jumlahBioGeo = sizeof(bioGeo) / sizeof(bioGeo[0]);
+    
+    Makanan sainsMart[] = {
+        {"onigiri", "makanan berat", 10000},
+        {"teh pucuk", "minuman", 3500},
+        {"Risol mayo", "snack", 3500},
+        {"kopi good day coklat", "minuman", 4500},
+        {"beng beng drink", "minuman", 5500}
+    };
+    int jumlahSainsMart = sizeof(sainsMart) / sizeof(sainsMart[0]);
 	
 	int opsi = 0;
 	
@@ -58,30 +211,51 @@ int main () {
 			// Input posisi di MIPA, kalau di gedung D FMIPA tanya lantai berapa, terus panggil fungsi buat search sekalian output toyagama terdekat
 			break;
 			
-			case 2: 
-			cout << "Masukkan lokasi tempat makan (biogeo/sains mart): ";
-			cin >> tempatMakan;
-			if (tempatMakan == "biogeo") {
-				cout << "Masukkan jenis makanan (makanan berat/snack/minuman/semua): ";
-				cin >> jenisMakan;
-				if (jenisMakan == "makanan berat") {
-					inputBudget(budget);
-						// Panggil fungsi buat cari makanan. 
-				} else if (jenisMakan == "snack") {
-					inputBudget(budget);
-						// Panggil fungsi buat cari makanan. 
-				} else if (jenisMakan == "minuman") {
-					inputBudget(budget);
-						// Panggil fungsi buat cari makanan. 
-				} else if (jenisMakan == "semua") {
-					inputBudget(budget);
-						// Panggil fungsi buat cari makanan. 
-				} else {
-					cout << "Input tidak valid, harap coba lagi" << endl;
-					inputBudget(budget);
-				}
-			}
-			break;
+			case 2: {
+   			cin.ignore();
+    		cout << "Masukkan lokasi tempat makan (biogeo/sains mart): ";
+    		getline(cin, tempatMakan);
+
+    		if (tempatMakan == "biogeo") {
+        		cout << "Masukkan jenis makanan (makanan berat/snack/minuman/semua): ";
+        		getline(cin, jenisMakan);
+        		if (jenisMakan == "makanan berat") {
+            		inputBudget(budget);
+            		cariMakananBioGeo(bioGeo, jumlahBioGeo, budget, jenisMakan);
+       			 } else if (jenisMakan == "snack") {
+            		inputBudget(budget);
+            		cariMakananBioGeo(bioGeo, jumlahBioGeo, budget, jenisMakan);
+       		 	} else if (jenisMakan == "minuman") {
+           			inputBudget(budget);
+            		cariMakananBioGeo(bioGeo, jumlahBioGeo, budget, jenisMakan);
+       		 	} else if (jenisMakan == "semua") {
+            		inputBudget(budget);
+            		cariMakananBioGeo(bioGeo, jumlahBioGeo, budget, jenisMakan);
+        		} else {
+            		cout << "Input tidak valid, harap coba lagi" << endl;
+        			}
+    		} else if (tempatMakan == "sains mart") {
+        		cout << "Masukkan jenis makanan (makanan berat/snack/minuman/semua): ";
+        		getline(cin, jenisMakan);
+       		 	if (jenisMakan == "makanan berat") {
+            		inputBudget(budget);
+            		cariMakananSainsMart(sainsMart, jumlahSainsMart, budget, jenisMakan);
+       			 } else if (jenisMakan == "snack") {
+           			inputBudget(budget);
+            		cariMakananSainsMart(sainsMart, jumlahSainsMart, budget, jenisMakan);
+        		} else if (jenisMakan == "minuman") {
+            		inputBudget(budget);
+           			cariMakananSainsMart(sainsMart, jumlahSainsMart, budget, jenisMakan);
+        		} else if (jenisMakan == "semua") {
+            		inputBudget(budget);
+            		cariMakananSainsMart(sainsMart, jumlahSainsMart, budget, jenisMakan);
+       		 	} else {
+            		cout << "Input tidak valid, harap coba lagi" << endl;
+       		 	}
+   			 	} else {
+        			cout << "Input tidak valid, harap coba lagi" << endl;
+   			 	}
+    			break;}
 			case 0: cout << "Program dihentikan" << endl; break;
 			default: cout << "Opsi tidak valid. Harap coba lagi" << endl;
 		}
