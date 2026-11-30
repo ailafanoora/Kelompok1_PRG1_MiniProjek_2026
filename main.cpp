@@ -56,20 +56,19 @@ void cariMakananBioGeo (Makanan bioGeo[],int jumlahData, int budget, string jeni
     // output
     cout << "\n=== Daftar Menu di Kantin Biogeo (Budget maks: Rp" << budget << ") ===" << endl;
     cout << left
-         << setw(25) << "Nama Makanan"
+         << setw(26) << "Nama Makanan"
          << setw(18) << "Jenis"
          << setw(12) << "Harga" << endl;
 
-    bool ketemu = false;
-    for (int i = 0; i < jumlahHasil; i++) {
-        cout << left
-             << setw(25) << hasil[i].nama
-             << setw(18) << hasil[i].jenis
-             << setw(12) << hasil[i].harga << endl;
-        ketemu = true;
-    }
-    if (!ketemu) {
+    if (jumlahHasil == 0) {
         cout << "Tidak ada menu yang sesuai" << endl;
+    } else {
+        for (int i = 0; i < jumlahHasil; i++) {
+            cout << left
+                 << setw(26) << hasil[i].nama
+                 << setw(18) << hasil[i].jenis
+                 << setw(12) << hasil[i].harga << endl;
+        }
     }
 }
 
@@ -106,23 +105,22 @@ void cariMakananSainsMart(Makanan sainsMart[], int jumlahData, int budget, strin
     // output
     cout << "\n=== Daftar Menu di Sains Mart (Budget maks: Rp" << budget << ") ===" << endl;
     cout << left
-         << setw(25) << "Nama Makanan"
+         << setw(26) << "Nama Makanan"
          << setw(18) << "Jenis"
          << setw(12) << "Harga" << endl;
 
-    bool ketemu = false;
-    for (int i = 0; i < jumlahHasil; i++) {
-        cout << left
-             << setw(25) << hasil[i].nama
-             << setw(18) << hasil[i].jenis
-             << setw(12) << hasil[i].harga << endl;
-        ketemu = true;
-    }
-
-    if (!ketemu) {
-        cout << "Tidak ada menu yang sesuai " << endl;
+    if (jumlahHasil == 0) {
+        cout << "Tidak ada menu yang sesuai" << endl;
+    } else {
+        for (int i = 0; i < jumlahHasil; i++) {
+            cout << left
+                 << setw(26) << hasil[i].nama
+                 << setw(18) << hasil[i].jenis
+                 << setw(12) << hasil[i].harga << endl;
+        }
     }
 }
+
 
 
 int main () {
