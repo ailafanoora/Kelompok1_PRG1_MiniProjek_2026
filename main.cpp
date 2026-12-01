@@ -121,10 +121,33 @@ void cariMakananSainsMart(Makanan sainsMart[], int jumlahData, int budget, strin
     }
 }
 
+void inputLokasiAir (string &lokasi) {
+	cin.ignore();
+	cout << "Masukkan posisi anda (auditorium RMJT soehakso/gedung D): ";
+	getline(cin, lokasi);
+	if (lokasi != "auditorium RMJT soehakso" && lokasi != "gedung D" ) { // Pakai while bukan if, biar nanti bisa ngulang sampai inputnya bener
+		cout << "Posisi tidak sesuai, harap ulangi lagi"<< endl;
+	}
+}
+
+void cariLokasiAir (string &lokasi, Toyagama toyaMipa[2]) {
+		if (lokasi == "auditorium RMJT soehakso") {
+			cout << "Lokasi Toyagama Terdekat: Auditorium RMJT Soehakso" << endl; // Auditorium RMJT Soehakso
+		} else if (lokasi == "gedung D") {
+			cout << "Lokasi Toyagama Terdekat: Lantai 1 Gedung D" << endl; // Lantai 1 Gedung D
+		} else {
+			cout << "Mohon maaf, tidak ada lokasi Toyagama terdekat atau opsi tidak valid." << endl;
+		}
+}
 
 
 int main () {
-	Toyagama toyaMipa[5];
+	Toyagama toyaMipa[2] = {
+		{"Auditorium RMJT Soehakso"},
+		{"Lantai 1 Gedung D"}
+	};
+	int jumlahLokasiToyaMipa = 2;
+	
 	Makanan bioGeo[50] = {
     	{"Soto Ayam", "makanan berat", 10000},
     	{"Soto Sapi", "makanan berat", 14000},
@@ -209,9 +232,10 @@ int main () {
 		cin >> opsi;
 		switch (opsi) { // Pakai switch case karena opsi pakai angka biar kode lebih singkat
 			case 1: 
-			// Input posisi di MIPA, kalau di gedung D FMIPA tanya lantai berapa, terus panggil fungsi buat search sekalian output toyagama terdekat
-			break;
-			
+				inputLokasiAir(tempatAir);
+				cariLokasiAir(tempatAir, toyaMipa);
+				break;
+				
 			case 2: {
    				cin.ignore();
     			cout << "Masukkan lokasi tempat makan (biogeo/sains mart): ";
